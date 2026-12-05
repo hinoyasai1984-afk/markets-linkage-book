@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>金利・為替・株・債券のつながり ― 読書アプリ</title>
+<meta name="description" content="金利・債券・為替・株式の4つの市場がどう連動し、その相関が何によって生まれるかを、2020年以降のデータと2027年に向けたアナリストの見通しで学ぶスマホ向け読書アプリ。" />
+<meta name="theme-color" content="#233B6E" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="市場のつながり" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="topbar-leading">
+      <a class="icon-btn" href="https://hinoyasai1984-afk.github.io/bookshelf/" aria-label="本棚に戻る" title="本棚に戻る">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </a>
+      <button id="toc-open" class="icon-btn" aria-label="目次を開く" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="topbar-title">
+      <span class="chap-index" id="chap-index">1 / 14</span>
+      <span class="chap-title-mini" id="chap-title-mini">はじめに</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="share-link" class="icon-btn" aria-label="このページのリンクをコピー" title="このページのリンクをコピー">🔗</button>
+      <button id="font-btn" class="icon-btn font-btn" aria-label="文字サイズを変更">A</button>
+      <button id="theme-btn" class="icon-btn" aria-label="配色を切り替え">🌓</button>
+    </div>
+  </header>
+
+  <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <main class="reader" id="reader">
+
+    <!-- 0 -->
+    <section class="chapter" id="ch-0" data-title="はじめに ― 4つの市場の地図" data-years="Introduction" data-tradition="none">
+      <p class="eyebrow">Markets Linkage — 学習ノート</p>
+      <h1 class="cover-title">金利・為替・株・債券のつながり<br>相関を生むドライバーを読む</h1>
+      <p class="lede">「円安だから株が上がる」「金利が上がると株が下がる」。ニュースでよく聞く説明は、半分正しく、半分は条件つきです。本書では、金利・債券・為替・株式の4つの市場がどうつながり、そのつながりが何によって生まれ、どんなときに崩れるのかを、2020年以降の日本のデータと2027年に向けたアナリストの見通しを使って順に整理します。</p>
+
+      <svg class="map" viewBox="0 0 420 330" role="img" aria-label="4つの市場の関係図">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-soft)"/></marker></defs>
+        <line x1="185" y1="75" x2="95" y2="135" style="stroke:var(--m-bond)" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <line x1="235" y1="75" x2="325" y2="135" style="stroke:var(--m-fx)" stroke-width="3" marker-end="url(#ah)"/>
+        <line x1="325" y1="195" x2="240" y2="255" style="stroke:var(--m-fx)" stroke-width="3" marker-end="url(#ah)"/>
+        <line x1="210" y1="92" x2="210" y2="232" style="stroke:var(--m-stock)" stroke-width="3" marker-end="url(#ah)"/>
+        <line x1="95" y1="195" x2="180" y2="255" style="stroke:var(--m-rate)" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <circle cx="210" cy="55" r="40" style="fill:var(--m-rate)"/><text x="210" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">金利</text>
+        <circle cx="70" cy="165" r="40" style="fill:var(--m-bond)"/><text x="70" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">債券</text>
+        <circle cx="350" cy="165" r="40" style="fill:var(--m-fx)"/><text x="350" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">為替</text>
+        <circle cx="210" cy="275" r="40" style="fill:var(--m-stock)"/><text x="210" y="282" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">株式</text>
+        <text x="118" y="92" font-size="11" style="fill:var(--ink-soft)">必ず逆</text>
+        <text x="280" y="92" font-size="11" style="fill:var(--ink-soft)">金利差</text>
+        <text x="292" y="240" font-size="11" style="fill:var(--ink-soft)">円安=株高</text>
+        <text x="218" y="165" font-size="11" style="fill:var(--ink-soft)">割引率</text>
+        <text x="60" y="240" font-size="11" style="fill:var(--ink-soft)">物価しだい</text>
+      </svg>
+
+      <div class="legend">
+        <span class="item"><span class="dot rate"></span><strong>金利</strong> ― 中央銀行が決める政策金利と、市場で決まる長期金利</span>
+        <span class="item"><span class="dot bond"></span><strong>債券</strong> ― 国債などの価格。金利と表裏一体</span>
+        <span class="item"><span class="dot fx"></span><strong>為替</strong> ― 本書では主にドル円</span>
+        <span class="item"><span class="dot stock"></span><strong>株式</strong> ― 本書では主に日経平均</span>
+      </div>
+      <p>目次の色の点は、その章が主にどの市場を扱うかを表しています。前半(1〜7章)で一つひとつの関係を、後半(8〜11章)でそれらを組み合わせた「場面」と2027年の見通しを扱い、最後に確認問題と用語ミニ辞典をつけました。</p>
+      <p class="tip">左右スワイプか下の「前へ/次へ」で章を移動。☰で目次、Aで文字サイズ、🌓で配色を切り替えられます。読書位置は端末に保存されます。</p>
+    </section>
+
+    <!-- 1 -->
+    <section class="chapter" id="ch-1" data-title="金利とは何か ― 2つの金利と、それを動かすもの" data-years="第1章" data-tradition="rate">
+      <p class="years">第1章 ・ 金利</p>
+      <h2>金利とは何か</h2>
+      <p class="who">4つの市場の起点になる「お金の値段」</p>
+      <p>金利は、お金を一定期間借りるときの値段です。ニュースに出てくる金利には、性格の違う2種類があります。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>種類</th><th>決まり方</th><th>主に影響するもの</th></tr></thead>
+        <tbody>
+          <tr><td><strong>政策金利</strong></td><td>中央銀行(日本は日銀、米国はFRB)が会合で決める短期の金利</td><td>預金・変動型ローンの金利、日米の金利差、為替</td></tr>
+          <tr><td><strong>長期金利</strong></td><td>10年国債の利回り。市場の売り買いで決まる</td><td>住宅ローンの固定金利、企業の借入、株の評価</td></tr>
+        </tbody>
+      </table></div>
+      <p>政策金利は中央銀行が「決める」のに対し、長期金利は市場が「付ける」値段です。長期金利には、将来の政策金利の予想に加えて、物価の見通しや国の財政への信頼も織り込まれます。そのため、日銀が政策金利を動かさなくても、財政への不安が高まれば長期金利だけが上がる、ということが起こります。</p>
+      <h3>金利を動かす4つの力</h3>
+      <ul>
+        <li><strong>景気</strong> ― 景気がよいとお金を借りたい人が増え、金利は上がりやすい</li>
+        <li><strong>物価(インフレ)</strong> ― 物価が上がると、お金の価値の目減りを補うために金利が上がる。中央銀行も物価を抑えるために利上げする</li>
+        <li><strong>中央銀行</strong> ― 政策金利の上げ下げと、国債の買い入れの量</li>
+        <li><strong>財政</strong> ― 国の借金が増えて返済への不安が出ると、国債が売られて長期金利が上がる</li>
+      </ul>
+      <p>この4つは、次章以降で見る債券・為替・株式も同時に動かします。本書でいう「ドライバー」とは、主にこれらに「リスク心理(投資家が強気か弱気か)」を加えたものです。</p>
+      <div class="note"><strong>2026年12月の状況:</strong> 米国の10年国債利回りは約5.0%と高い水準にあります。日銀は政策金利を段階的に引き上げている途中で、2027年中に1.75〜2%程度まで上げるという予想が多くなっています。日本の長期金利も上昇傾向にあります。</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="chapter" id="ch-2" data-title="金利と債券価格 ― 必ず逆に動く理由" data-years="第2章" data-tradition="bond">
+      <p class="years">第2章 ・ 金利 × 債券</p>
+      <h2>金利と債券価格は、必ず逆に動く</h2>
+      <p class="who">4つの組み合わせのうち、唯一「例外のない」関係</p>
+      <p>債券は、決まった利息を決まった期間受け取れる証書です。利息の額は発行したときに固定されます。ここに金利と債券価格が逆に動く理由があります。</p>
+      <h3>数字で見てみる</h3>
+      <p>額面100万円・利率1%・残り10年の国債を持っているとします。毎年1万円の利息が入り、10年後に100万円が戻ってきます。</p>
+      <p>ここで世の中の金利が2%に上がり、新しく出る国債は毎年2万円の利息がつくようになったとします。すると、毎年1万円しかつかない手元の国債を、100万円で買いたい人はいなくなります。買い手がつくのは、利回りが新しい国債と同じ2%になる価格、つまり<strong>約91万円</strong>まで値下がりしたときです。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>世の中の金利</th><th>利率1%・残り10年の国債の価格</th></tr></thead>
+        <tbody>
+          <tr><td>0.5%</td><td class="n">約104.8万円</td></tr>
+          <tr><td>1.0%(買ったとき)</td><td class="n">100.0万円</td></tr>
+          <tr><td>2.0%</td><td class="n">約91.0万円</td></tr>
+          <tr><td>3.0%</td><td class="n">約82.9万円</td></tr>
+        </tbody>
+      </table></div>
+      <p>逆に金利が下がれば、高い利息の古い国債は人気が出て値上がりします。この関係は仕組みそのものから生まれるので、崩れることがありません。</p>
+      <h3>残りの期間が長いほど、値動きは大きい</h3>
+      <p>同じ1%の金利上昇でも、満期まで30年ある国債は10年の国債よりはるかに大きく値下がりします。不利な利息を受け取り続ける期間が長いからです。長期金利の上昇が保険会社や銀行の保有する国債に大きな含み損を生むのは、このためです。</p>
+      <div class="note"><strong>ポイント:</strong> 「金利上昇」と「債券安」は同じことを別の言葉で言っているにすぎません。ニュースで「国債が売られた」とあれば「長期金利が上がった」と読み替えられます。</div>
+    </section>
+
+    <!-- 3 -->
+    <section class="chapter" id="ch-3" data-title="金利と株価 ― 上がり方しだいで逆にも同方向にも" data-years="第3章" data-tradition="stock">
+      <p class="years">第3章 ・ 金利 × 株式</p>
+      <h2>金利と株価 ― 上がり方しだい</h2>
+      <p class="who">大事なのは「なぜ上がったか」と「どれだけ速く上がったか」</p>
+      <h3>金利が株価を下げる3つの経路</h3>
+      <ol>
+        <li><strong>将来の利益の「今の価値」が下がる(割引率)</strong> ― 株価は企業が将来稼ぐ利益を今の価値に直したもの。金利が高いほど将来のお金は割り引かれて小さくなる。利益の多くが遠い将来にある成長株(AI・半導体など、すでに高く評価されている銘柄)ほど影響が大きい</li>
+        <li><strong>株と債券の比べ方が変わる</strong> ― 株価が1株利益の16倍(PER16倍)なら、株の「益利回り」は1÷16で約6.3%。国債が1%ならリスクを取っても株が魅力的だが、3〜4%が安全に取れるなら株にこだわる理由が薄れる</li>
+        <li><strong>企業と家計の負担が増える</strong> ― 借入の利払いや住宅ローンの負担が増え、投資や消費が鈍る。借入の多い企業や不動産が影響を受けやすい</li>
+      </ol>
+      <h3>それでも金利上昇と株高が両立することがある</h3>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>良い金利上昇</th><th>悪い金利上昇</th></tr></thead>
+        <tbody>
+          <tr><td>原因</td><td>景気がよく、物価も賃金も上がっている</td><td>財政への不安、インフレを抑えるための急な利上げ</td></tr>
+          <tr><td>企業の利益</td><td>売上も利益も金額で伸びる</td><td>伸びない、または減る</td></tr>
+          <tr><td>株価</td><td class="up">上がりうる</td><td class="down">下がる</td></tr>
+        </tbody>
+      </table></div>
+      <p>2023年以降の日本は、おおむね「良い金利上昇」の側にありました。野村證券はこの状態を「G&gt;R」と呼んでいます。経済の成長率(G)が金利(R)を上回っている状態で、この間は金利が上がっても企業の利益の伸びが勝ち、株価は上がりました。逆に、金利が急に上がって成長率を上回ると、株にとっての追い風は止まります。</p>
+      <h3>業種によって影響は逆になる</h3>
+      <ul>
+        <li><span class="up">得をする</span>:銀行・保険(貸出金利や運用利回りが上がる)</li>
+        <li><span class="down">損をする</span>:不動産、借入の多い企業、高く評価されている成長株</li>
+      </ul>
+      <p>日経平均は半導体や輸出関連の比重が大きいため、TOPIXより金利上昇(と、その結果起きやすい円高)の影響を受けやすい指数です。</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="chapter" id="ch-4" data-title="日米金利差と為替 ― 差が縮むと円高になる理由" data-years="第4章" data-tradition="fx">
+      <p class="years">第4章 ・ 金利 × 為替</p>
+      <h2>日米金利差と為替</h2>
+      <p class="who">お金は金利の高い通貨に集まる</p>
+      <h3>基本:金利の高い国の通貨が買われる</h3>
+      <p>1億円を1年預けるとします。日本の金利が0.5%、米国が5%なら、日本で預ければ利息は50万円、ドルに替えて米国で預ければ約500万円です。差が大きいほど、多くの人や機関が「円を売ってドルを買い、米国で運用する」ようになり、円安・ドル高が進みます。2022年以降の円安の大きな理由がこれでした。</p>
+      <p>逆に、日銀が利上げして日本の金利が上がるか、FRBが利下げして米国の金利が下がると、ドルで持つ旨みが減ります。するとドルを売って円に戻す動きが出て、円高になります。</p>
+      <h3>円高を急にする仕組み:円キャリー取引の巻き戻し</h3>
+      <p>金利の低い円を借りて、金利の高いドルなどで運用する取引を「円キャリー取引」と呼びます。ヘッジファンドなどが大きな金額で行っています。</p>
+      <ul>
+        <li>始めるとき:円を借りて売り、ドルを買う → 円安の要因</li>
+        <li>やめるとき:ドルを売って円を買い戻し、借りた円を返す → 円高の要因</li>
+      </ul>
+      <p>金利差が縮むとこの取引の利益が減るため、多くの投資家が一斉に手じまいを始めます。皆が同時に円を買い戻すので、円高が数日で一気に進むことがあります。2024年7〜8月がまさにこれでした。日銀の利上げと米国の景気不安が重なり、ドル円は161円から140円台まで短期間で円高が進みました。</p>
+      <h3>実際は「これからの差の見通し」で動く</h3>
+      <p>為替市場は先回りします。「日銀が来年さらに利上げしそう」と見られた時点で、実際に利上げする前から円が買われます。逆に、利上げしても「これ以上は上げない」と受け取られると円安になることもあります。日銀やFRBの発言ひとつで為替が大きく動くのはこのためです。</p>
+      <h3>金利差以外にも為替を動かす要因はある</h3>
+      <ul>
+        <li><strong>貿易の収支</strong> ― エネルギーの輸入代金や海外のITサービスの利用料をドルで払う額が多く、構造的に円売りが出やすい</li>
+        <li><strong>新NISAなどの海外投資</strong> ― 個人が外国株の投資信託を買うと、そのぶん円が売られる</li>
+        <li><strong>リスク心理</strong> ― 世界の株が好調なときはキャリー取引が続きやすく円安、不安が高まると円が買い戻されやすい</li>
+        <li><strong>為替介入</strong> ― 政府・日銀が円を買えば一時的に円高になる</li>
+      </ul>
+      <p>アナリストの為替予想が割れるのは、金利差の縮小(円高要因)と、これらの構造的な円売り(円安要因)のどちらを重く見るかが違うからです(第9章)。</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="chapter" id="ch-5" data-title="円安と株価 ― 海外の稼ぎが円にすると増える" data-years="第5章" data-tradition="fxstock">
+      <p class="years">第5章 ・ 為替 × 株式</p>
+      <h2>円安と株価</h2>
+      <p class="who">円安で日経平均が上がりやすいのはなぜか</p>
+      <h3>一番大きな理由:海外の稼ぎが円にすると増える</h3>
+      <p>米国で車を1台2万ドルで売る自動車メーカーを考えます。1ドル110円なら220万円、160円なら320万円。同じ台数を同じ値段で売っても、円での売上・利益は約1.5倍になります。日本企業は円で決算をするので、円安だけで利益が増えて見えます。利益が増えれば株価も上がりやすくなります。</p>
+      <h3>海外の投資家には日本株が「割安」に見える</h3>
+      <p>日本株の売買の約6割は海外の投資家です。日経平均が6万円のとき、1ドル110円なら約545ドル、160円なら約375ドル。同じ株が少ないドルで買えるので、海外からの買いが入りやすくなります。</p>
+      <h3>円安で損をする会社もある</h3>
+      <div class="tbl"><table>
+        <thead><tr><th class="up">円安で得をする</th><th class="down">円安で損をする</th></tr></thead>
+        <tbody>
+          <tr><td>自動車・電機・機械・半導体(輸出が多い)</td><td>電力・ガス・食品・小売(原料や燃料を輸入)</td></tr>
+          <tr><td>海外に工場・子会社を多く持つ会社</td><td>国内向けの商売が中心の会社</td></tr>
+          <tr><td>外国人観光客の消費で潤う会社</td><td>家計(輸入品の値上がりで実質的に貧しくなる)</td></tr>
+        </tbody>
+      </table></div>
+      <p>日経平均は得をする側の会社の比重が大きいため、全体としては円安でプラスに出やすい指数です。一方で、円安は家計にとっては物価高というマイナスになります。</p>
+      <h3>「円安なら必ず株高」ではない</h3>
+      <ul>
+        <li>株価は為替よりも、世界の景気・米国株・企業の業績の影響をずっと大きく受ける</li>
+        <li>円安が行き過ぎると、物価高で消費が冷えたり、日銀の利上げを招いたりして、かえって株の重しになる</li>
+        <li>逆に「急な円高」は株価にはっきり効く(2024年8月)</li>
+      </ul>
+      <p>では、円安は実際にどれくらい株価を押し上げてきたのか。次章でデータを使って測ります。</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="chapter" id="ch-6" data-title="データで見る ― 円安は今の株価をどれだけ支えているか" data-years="第6章" data-tradition="fxstock">
+      <p class="years">第6章 ・ データ分析(2020年4月〜2026年12月)</p>
+      <h2>円安は今の株価をどれだけ支えているか</h2>
+      <p class="who">コロナショック後の349週の週次データから推計</p>
+      <p>コロナショックの底を抜けた2020年4月から2026年12月4日までの、日経平均・ドル円・S&amp;P500の週末終値を使いました。この間にドル円は108円から161円へ約49%の円安、日経平均は17,820円から59,945円へ3.4倍になりました。</p>
+      <div class="stats">
+        <span class="stat" style="--k:var(--m-fx)"><span class="lab">円安による押し上げ</span><span class="big">約1.14万円</span><span class="sub">今の日経平均の約19%</span></span>
+        <span class="stat" style="--k:var(--m-bond)"><span class="lab">円安がなかった場合</span><span class="big">約4.85万円</span><span class="sub">実際は59,945円</span></span>
+        <span class="stat" style="--k:var(--m-stock)"><span class="lab">1円の円安あたり</span><span class="big">約200円</span><span class="sub">感応度0.53から</span></span>
+      </div>
+      <h3>測り方</h3>
+      <p>週ごとの変化率で、日経平均の動きを「ドル円の動き」と「米国株(S&amp;P500)の動き」で説明する回帰分析をしました。米国株を入れるのは、世界的な株高の影響を取り除くためです。結果は次のとおりです。</p>
+      <ul>
+        <li>ドル円が1%円安になると、日経平均は約0.53%上がる(推計誤差 ±0.09)</li>
+        <li>S&amp;P500が1%上がると、日経平均は約0.70%上がる</li>
+      </ul>
+      <p>この0.53を使って、ドル円が108円のままだった場合の日経平均を逆算すると約48,550円。実際との差、約1.14万円が円安による押し上げです。推計の幅(95%)は約0.78万〜1.48万円。株価が円安の分だけまるごと押し上げられたとみなす極端な計算(ドル建て換算)では約1.97万円で、これが押し上げの上限の目安です。</p>
+      <h3>2020年4月からの上昇の内訳</h3>
+      <div class="bar" aria-label="上昇の内訳: 米国株に連動62%、円安17%、日本独自21%">
+        <span style="width:62%;background:var(--m-rate)">米国株に連動 62%</span>
+        <span style="width:17%;background:var(--m-fx)">円安 17%</span>
+        <span style="width:21%;background:var(--m-bond)">日本独自 21%</span>
+      </div>
+      <p>上昇の6割強は世界の株高(米国株)に連動した分で、円安の寄与は2割弱でした。日本独自の分には、企業の資本効率の改善や海外投資家の日本株買いなどが含まれます。</p>
+      <h3>「水準の相関」と「変化の相関」は違う</h3>
+      <p>ドル円と日経平均の水準どうしの相関係数は0.75と高く見えます。しかし両方とも時間とともに上がってきたことによる見かけの部分を含みます。週ごとの変化率で比べた相関は0.21と弱く、ドル円だけで日経平均の週次の動きの約4%しか説明できません。円安は株価の「上乗せ」役で、主役ではないということです。</p>
+      <h3>関係の強さは時期で変わる</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>期間</th><th>感応度</th><th>読み方</th></tr></thead>
+        <tbody>
+          <tr><td>2020年4月〜2022年</td><td class="n">0.48</td><td>円安が始まった時期。関係はまだ弱め</td></tr>
+          <tr><td>2023〜2024年</td><td class="n">0.61</td><td>円安と株高が最も強く結びついた時期</td></tr>
+          <tr><td>2025〜2026年</td><td class="n">0.53</td><td>関係は続くが、ぶれが大きい</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><strong>注意:</strong> これは統計上の関係を示すもので、円安が株高の原因だと証明するものではありません。S&amp;P500自体にもドル高・円安の局面が反映されるため円安の効果を少なめに見積もっている可能性がある一方、輸出企業の業績改善を通じた長期の効果は週次の分析では捉えきれません。</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="chapter" id="ch-7" data-title="株と債券 ― 分散が効くときと効かないとき" data-years="第7章" data-tradition="bond">
+      <p class="years">第7章 ・ 株式 × 債券</p>
+      <h2>株と債券 ― 物価しだいで関係が変わる</h2>
+      <p class="who">「株と債券を組み合わせれば安心」は、いつも成り立つわけではない</p>
+      <p>株と債券を組み合わせると値動きが穏やかになる、というのは資産運用の基本とされています。これは、株が下がるときに債券が上がる(逆に動く)ことが多いからです。ただし、この関係は物価の状況によってひっくり返ります。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>局面</th><th>株</th><th>債券価格</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>低インフレ期の景気不安</td><td class="down">↓</td><td class="up">↑</td><td>景気が悪くなると中央銀行が利下げを予想され、金利が下がって債券が買われる。分散が効く</td></tr>
+          <tr><td>高インフレ期</td><td class="down">↓</td><td class="down">↓</td><td>物価を抑えるための利上げで金利が上がり、債券も株も売られる。分散が効かない</td></tr>
+        </tbody>
+      </table></div>
+      <p>2022年の米国がその典型でした。インフレを抑えるためにFRBが急速に利上げし、株も債券もそろって大きく下落しました。株と債券の両方を持っていても損失を和らげられなかった年として知られています。</p>
+      <p>つまり、株と債券の相関を決めているドライバーは「物価」です。物価が落ち着いている時代は逆相関、物価が高い時代は同じ方向に動きやすくなります。金利が上がり物価も高めの今の日本と米国では、債券が株の下落を和らげる力は以前より弱いと考えておく方が安全です。</p>
+      <div class="note"><strong>ポイント:</strong> 分散の効果は「何と何を組み合わせるか」だけでなく、「今どのドライバーが効いているか」で変わります。</div>
+    </section>
+
+    <!-- 8 -->
+    <section class="chapter" id="ch-8" data-title="ドライバーで読む5つの場面" data-years="第8章" data-tradition="none">
+      <p class="years">第8章 ・ 総合</p>
+      <h2>ドライバーで読む5つの場面</h2>
+      <p class="who">どのドライバーが効くかで、4つの市場の動き方が変わる</p>
+      <p>これまでの章の関係を組み合わせると、「何が起きているか」によって4つの市場がそろってどう動くかが見えてきます。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>起きていること</th><th>金利</th><th>債券</th><th>円</th><th>日本株</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td><strong>景気拡大</strong>(良い金利上昇)</td><td class="up">↑</td><td class="down">↓</td><td>→〜円安</td><td class="up">↑</td><td>2023〜2025年の日本</td></tr>
+          <tr><td><strong>インフレ・財政不安</strong>(悪い金利上昇)</td><td class="up">↑↑</td><td class="down">↓↓</td><td class="down">円安</td><td class="down">↓</td><td>2022年の米国</td></tr>
+          <tr><td><strong>日米金利差の縮小</strong>(日銀の利上げ/FRBの利下げ)</td><td class="up">日本↑</td><td class="down">↓</td><td class="up">円高</td><td class="down">↓(銀行株は↑)</td><td>2024年7〜8月</td></tr>
+          <tr><td><strong>リスクオフ</strong>(景気不安・ショック)</td><td class="down">↓</td><td class="up">↑</td><td class="up">円高</td><td class="down">↓↓</td><td>2020年3月</td></tr>
+          <tr><td><strong>為替介入</strong>(円買い)</td><td>→</td><td>→</td><td class="up">円高</td><td class="down">↓(輸出株)</td><td>2022年9〜10月、2024年4〜5月</td></tr>
+        </tbody>
+      </table></div>
+      <p>「円」の列は円の価値です(円高=円の価値が上がる)。同じ「金利上昇」でも、景気がよいからか(1行目)、物価や財政が不安だからか(2行目)で株価の反応は逆になります。リスクオフでは「株安・債券高・円高」がそろって起きます。日本では円が「安全な資産」とみなされやすく、世界の不安が高まると円が買われるためです。</p>
+      <h3>見分けるための問い</h3>
+      <ol>
+        <li>金利が上がっているのは、景気がよいからか、物価や財政が不安だからか</li>
+        <li>日米の金利差は、開いているか縮んでいるか(その見通しはどうか)</li>
+        <li>投資家は強気(リスクオン)か、弱気(リスクオフ)か</li>
+      </ol>
+      <p>相関は固定の法則ではなく、こうしたドライバーの組み合わせの結果として現れます。</p>
+    </section>
+
+    <!-- 9 -->
+    <section class="chapter" id="ch-9" data-title="2027年の見通し ― アナリスト予想の整理" data-years="第9章" data-tradition="fx">
+      <p class="years">第9章 ・ 見通し(2026年11〜12月時点)</p>
+      <h2>2027年の見通し</h2>
+      <p class="who">為替は円高派と円安派に割れ、株はほぼ全員が今より上</p>
+      <h3>ドル円(2027年末)― 今は161円</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>機関・人物</th><th>予想</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>JPモルガン</td><td class="n">164円</td><td>日本の経済状況が多少良くなっても円安の流れは変わらない</td></tr>
+          <tr><td>モルガン・スタンレー</td><td class="n">162円</td><td>投資家のリスクを取る姿勢とキャリー取引の魅力が、金利差の縮小を上回る</td></tr>
+          <tr><td>外為どっとコム総研</td><td class="n">153〜170円</td><td>構造的な円売りが続く。165円に迫ると介入への警戒</td></tr>
+          <tr><td>武者陵司氏</td><td class="n">150〜160円</td><td>160円が円安の天井だった可能性が高い</td></tr>
+          <tr><td>野村證券</td><td class="n">150円</td><td>3月末は156円。その後ドルが緩やかに調整</td></tr>
+          <tr><td>ゴールドマン・サックス</td><td class="n">150円</td><td>円は購買力平価で約3割割安。日銀が2027年6月までに2%へ(12か月後の予想)</td></tr>
+          <tr><td>TTMコーポレート</td><td class="n">147円</td><td>日米金利差の縮小</td></tr>
+          <tr><td>バンク・オブ・アメリカ</td><td class="n">147円</td><td>円買いを最も自信のある取引に。日銀が7月までに3回利上げ</td></tr>
+          <tr><td>マネックス証券</td><td class="n">135〜163円</td><td>投機筋の円売り縮小、米経済の停滞懸念で長期的なドル安へ</td></tr>
+        </tbody>
+      </table></div>
+      <p>1つの数字で示した予想(6機関)の中央は150円、平均は約153円です。多くに共通するのは「2027年前半は米国の利上げで円安圧力が残り、後半に円高方向へ」という筋書きです。</p>
+      <h3>日経平均(2027年末)― 今は59,945円</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>機関・人物</th><th>予想</th><th>注記</th></tr></thead>
+        <tbody>
+          <tr><td>ロイター調査(22人の中央値)</td><td class="n">67,500円</td><td>5月調査の69,000円から引き下げ</td></tr>
+          <tr><td>野村證券</td><td class="n">66,000〜73,000円</td><td>公表時期で数字が異なる。1株利益は約10%増</td></tr>
+          <tr><td>ゴールドマン・サックス</td><td class="n">TOPIX +20%</td><td>12か月でTOPIX 4,500。1株利益9%増</td></tr>
+          <tr><td>アセットマネジメントOne</td><td class="n">75,000円</td><td></td></tr>
+          <tr><td>マネックス証券</td><td class="n">75,000〜77,000円</td><td>上昇の加速は2027年後半</td></tr>
+          <tr><td>大和証券</td><td class="n">80,000〜88,000円</td><td>8万円到達の時期を1年後ろ倒し</td></tr>
+          <tr><td>シティグループ証券</td><td class="n">90,000円</td><td>「可能性もある」という数か月前の発言</td></tr>
+        </tbody>
+      </table></div>
+      <h3>第6章の分析を当てはめると</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>2027年末のドル円</th><th>日経平均への影響</th><th>予想している機関</th></tr></thead>
+        <tbody>
+          <tr><td>164円</td><td class="n up">+1.0%(+600円)</td><td>JPモルガン</td></tr>
+          <tr><td>155円</td><td class="n down">−2.0%(−1,180円)</td><td>武者氏のレンジの中央</td></tr>
+          <tr><td>150円</td><td class="n down">−3.7%(−2,190円)</td><td>野村・ゴールドマン</td></tr>
+          <tr><td>147円</td><td class="n down">−4.7%(−2,800円)</td><td>BofA・TTM</td></tr>
+          <tr><td>135円</td><td class="n down">−8.9%(−5,320円)</td><td>マネックスの下値</td></tr>
+        </tbody>
+      </table></div>
+      <p>予想の中央の150円になると、円高だけで日経平均を約3.7%押し下げます。それでも株式のストラテジストが今より10〜50%高い水準を予想しているのは、企業の利益の伸びとAI・半導体関連の成長を主な理由にしているためです。株価の予想は為替の追い風を前提にしていません。</p>
+      <p>また、今の円安の支え(約1.1万円)のうち、予想どおりの円高で失われるのは2〜3千円程度です。2020年4月の108円まで戻るような大幅な円高にならない限り、支えの大半は残る計算です。</p>
+      <div class="note">予想は2026年11〜12月時点の公表・報道によるもので、二次報道を含みます。機関によって時点・期間(2027年末か12か月後か)が異なります。</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10" data-title="アナリストが警戒するリスク" data-years="第10章" data-tradition="stock">
+      <p class="years">第10章 ・ リスク</p>
+      <h2>アナリストが警戒するリスク</h2>
+      <p class="who">多く挙げられるのは「AI投資の減速」と「金利上昇」の2つ</p>
+      <div class="tbl"><table>
+        <thead><tr><th>機関</th><th>上昇を抑える要因・下落の引き金</th></tr></thead>
+        <tbody>
+          <tr><td>野村證券</td><td>AI関連の設備投資の伸びの鈍化と日米の中央銀行の引き締め姿勢が重なると、半導体株が下押しされる。政府や日銀の政策運営の失敗で金利が急上昇すると「G&gt;R」が終わる。下振れシナリオは2027年末55,000円</td></tr>
+          <tr><td>大和・野村のチーフ</td><td>8万〜8.8万円を見込む強気派でも、最大の脅威は「AI投資の減速」</td></tr>
+          <tr><td>マネックス証券</td><td>2027年前半はAI投資の採算と追加利上げが重荷。利上げが止まっても国債需給・財政懸念・海外の長期金利で株の評価が上がりにくい状態が続きうる</td></tr>
+          <tr><td>ロイター調査</td><td>中央値の引き下げはAI投資の採算への不安を反映</td></tr>
+          <tr><td>ゴールドマン・サックス</td><td>2027年を「移行の年」と位置づけ、利益の伸びは落ち着く想定</td></tr>
+          <tr><td>ABN AMRO</td><td>イラン情勢の再燃による原油高、世界と日本の長期金利の急上昇、AIブームの減速、中国との摩擦</td></tr>
+          <tr><td>Amova(旧日興アセット)</td><td>日銀の金融政策の正常化が2027年の最大の変数</td></tr>
+          <tr><td>浜銀総研</td><td>インフレと積極財政で長期金利が2027年度末に3.6%程度、4%も視野</td></tr>
+        </tbody>
+      </table></div>
+      <h3>為替の側のリスク(株には向かい風)</h3>
+      <ul>
+        <li><strong>為替介入</strong> ― 165円近く(OCBCは162〜163円)が警戒水準。介入が入ると数円単位の急な円高になりやすい</li>
+        <li><strong>日銀の利上げのペース</strong> ― 速いほど金利差が縮み円高圧力に</li>
+      </ul>
+      <h3>本書の枠組みで整理すると</h3>
+      <div class="flow">
+        <div class="step"><strong>下振れ① 金利差の縮小</strong>:日銀の利上げ/FRBの利下げ</div>
+        <div class="step">日米の金利差が縮む → 円高(キャリー取引の巻き戻しで加速)</div>
+        <div class="step end">輸出株が下がる。10円の円高で日経平均は約2,000円の下押し</div>
+      </div>
+      <div class="flow">
+        <div class="step"><strong>下振れ② 悪い金利上昇</strong>:財政不安・インフレ</div>
+        <div class="step">長期金利の上昇・債券安 → 株の割引率が上がる</div>
+        <div class="step end">AI・半導体など評価の高い株が下がる</div>
+      </div>
+      <div class="flow">
+        <div class="step"><strong>上振れ 利益が金利に勝つ</strong>:世界景気・AI投資が堅調</div>
+        <div class="step">企業の利益が伸びる(予想+9〜10%) → 成長率&gt;金利(G&gt;R)が続く</div>
+        <div class="step end good">金利上昇を吸収して株高</div>
+      </div>
+      <p>最も警戒すべきは、これらが同時に起きる場面です。2024年7〜8月は日銀の利上げと米国の景気不安が重なり、日経平均は4週間で約15%下落しました。今の水準で同じことが起きると約9,000円の下落にあたります。AI投資の減速は上昇の6割を占める「世界の株高に連動した分」を直撃し、金利上昇は評価と為替の二重の経路で効きます。</p>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11" data-title="まとめ ― 見ておく3つのポイント" data-years="Closing" data-tradition="none">
+      <h2>まとめ ― 相関はドライバーしだいで変わる</h2>
+      <ol>
+        <li><strong>金利と債券価格だけは必ず逆に動く。</strong>それ以外の相関(金利と株、為替と株、株と債券)は、景気・物価・中央銀行・リスク心理・財政のどれが効いているかで向きが変わる</li>
+        <li><strong>日本では「金利 → 日米金利差 → 為替 → 株」の経路が強い。</strong>2020年4月以降の円安は今の日経平均を約1.1万円(約2割)押し上げているが、上昇の主役は世界の株高(約6割)</li>
+        <li><strong>一番の警戒は、急な金利上昇と円高がAI投資の減速と重なる場面。</strong>強気の予想も、利益の伸びがリスクを上回ると見ているだけで、リスクがないとしているわけではない</li>
+      </ol>
+      <h3>ニュースを見るときに確かめる3点</h3>
+      <div class="stats">
+        <span class="stat" style="--k:var(--m-rate)"><span class="lab">①</span><span class="big" style="font-size:calc(16px * var(--font-scale))">金利の上がる速さ</span><span class="sub">緩やかなら利益の伸びで吸収できる</span></span>
+        <span class="stat" style="--k:var(--m-bond)"><span class="lab">②</span><span class="big" style="font-size:calc(16px * var(--font-scale))">長期金利が上がる理由</span><span class="sub">景気がよいからか、財政不安か</span></span>
+        <span class="stat" style="--k:var(--m-fx)"><span class="lab">③</span><span class="big" style="font-size:calc(16px * var(--font-scale))">日米の金利差</span><span class="sub">日銀の利上げとFRBの利下げが重なると円高・株安</span></span>
+      </div>
+      <p>迷ったときは「いま効いているドライバーは何か」を確かめると、4つの市場の動きの向きを説明しやすくなります。</p>
+      <p class="colophon">作成日 2026-12-05。学習用にまとめたもので、投資判断の助言ではありません。データは Yahoo Finance(日経平均・ドル円・S&amp;P500の週末終値、2020年4月〜2026年12月4日)、推計は筆者による回帰分析。2027年の見通しは野村證券・外為どっとコム・マネックス証券・Bloomberg・ロイター・Investing.com・日本経済新聞・ABN AMRO・Amova・浜銀総研ほかの公表資料と報道(2026年11〜12月)による。</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12" data-title="確認問題" data-years="Quiz" data-tradition="none">
+      <h2>確認問題</h2>
+      <p class="who">タップすると答えが開きます</p>
+      <details class="quiz"><summary>Q1. 「国債が売られた」というニュース。長期金利はどう動いた?</summary><p>上がった。債券価格と金利は必ず逆に動くので、国債が売られて価格が下がれば利回り(長期金利)は上がります(第2章)。</p></details>
+      <details class="quiz"><summary>Q2. 日銀が予想より早く利上げした。ドル円と日経平均はどちらに動きやすい?</summary><p>円高・株安の方向。日米の金利差が縮んでドルを持つ旨みが減り、円が買われます。円高は輸出企業の利益を目減りさせるため日経平均の重しになります。ただし銀行株は利ざやの改善で上がりやすくなります(第3・4章)。</p></details>
+      <details class="quiz"><summary>Q3. 金利が上がっているのに株価も上がっている。どう説明できる?</summary><p>「良い金利上昇」の局面。景気がよく物価も賃金も上がっていて、企業の利益の伸びが金利の上昇を上回っている(G&gt;R)と考えられます(第3章)。</p></details>
+      <details class="quiz"><summary>Q4. 株と債券の両方を持っていたのに、両方とも大きく下がった年がある。何が起きていた?</summary><p>高いインフレと急な利上げ。2022年の米国のように、物価を抑えるための利上げで金利が上がると、債券も株も売られます。株と債券の逆相関は物価が落ち着いているときの関係です(第7章)。</p></details>
+      <details class="quiz"><summary>Q5. ドル円が161円から150円になったら、他の条件が同じなら日経平均(約6万円)はどのくらい動く計算?</summary><p>約3.7%、およそ2,200円の下落。本書の推計では、ドル円1%の変化で日経平均は約0.53%動きます(第6・9章)。</p></details>
+      <details class="quiz"><summary>Q6. 世界の株が急落し、投資家が一斉に弱気になった。円はどうなりやすい?</summary><p>円高。リスクオフの局面では円キャリー取引が巻き戻され、円が「安全な資産」として買われやすくなります。株安・債券高・円高がそろうのが典型です(第8章)。</p></details>
+      <details class="quiz"><summary>Q7. ドル円と日経平均の水準の相関は0.75と高いのに、なぜ「円安は上乗せ役」と言えるの?</summary><p>水準の相関は、両方が時間とともに上がってきた見かけの部分を含むから。週ごとの変化で見ると相関は0.21で、上昇の内訳でも円安の寄与は約2割弱、米国株に連動した分が約6割でした(第6章)。</p></details>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13" data-title="用語ミニ辞典" data-years="Glossary" data-tradition="none">
+      <h2>用語ミニ辞典</h2>
+      <dl class="gloss">
+        <dt>政策金利</dt><dd>中央銀行が決める短期の金利。日本は日銀、米国はFRB(連邦準備制度理事会)が会合で上げ下げを決める。</dd>
+        <dt>長期金利</dt><dd>一般に10年国債の利回り。市場の売買で決まり、将来の政策金利の予想・物価・財政への信頼を映す。</dd>
+        <dt>利回り</dt><dd>投資した金額に対して1年あたりどれだけの収益があるかを示す割合。債券では、価格が下がると利回りは上がる。</dd>
+        <dt>割引率</dt><dd>将来のお金を今の価値に直すときに使う率。金利が上がると割引率も上がり、将来の利益の今の価値(株価)は下がる。</dd>
+        <dt>PER・益利回り</dt><dd>PERは株価が1株利益の何倍かを示す指標。その逆数が益利回りで、PER16倍なら約6.3%。国債の利回りと比べて株の割安・割高を考える目安になる。</dd>
+        <dt>G&gt;R</dt><dd>経済の成長率(Growth)が金利(Rate)を上回っている状態。この間は金利が上がっても企業の利益の伸びが勝ちやすく、株高と両立しやすい。</dd>
+        <dt>日米金利差</dt><dd>米国と日本の金利の差。差が開くとドルが買われて円安、縮むと円高になりやすい。</dd>
+        <dt>円キャリー取引</dt><dd>金利の低い円を借りて売り、金利の高い通貨で運用する取引。始めると円安、やめる(巻き戻す)と円高の要因になる。</dd>
+        <dt>リスクオン・リスクオフ</dt><dd>投資家が強気でリスクのある資産(株など)を買う状態がリスクオン、弱気で安全な資産(国債・円など)に逃げる状態がリスクオフ。</dd>
+        <dt>為替介入</dt><dd>政府・日銀が為替相場の急な変動を抑えるために、外国為替市場で通貨を売買すること。円安を止めるときはドルを売って円を買う。</dd>
+        <dt>相関係数</dt><dd>2つのものの動きがどれだけそろっているかを−1〜1で示す数字。1に近いほど同じ方向、−1に近いほど逆方向、0なら無関係。</dd>
+        <dt>感応度</dt><dd>ある値が1%動いたとき、別の値が何%動くかを示す数字。本書では、ドル円1%の変化に対する日経平均の変化(約0.53)。</dd>
+        <dt>購買力平価</dt><dd>同じものが同じ値段で買えるとした場合の為替レート。実際の相場がこれより円安なら「円は割安」とされる。</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <nav class="bottombar">
+    <button id="prev-btn" class="nav-btn" aria-label="前の章へ">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      前へ
+    </button>
+    <button id="toc-open-2" class="nav-btn toc-center">目次</button>
+    <button id="next-btn" class="nav-btn" aria-label="次の章へ">
+      次へ
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </nav>
+
+  <div class="toc-overlay" id="toc-overlay" hidden role="dialog" aria-modal="true" aria-label="目次">
+    <div class="toc-panel">
+      <div class="toc-header">
+        <h2>目次</h2>
+        <button id="toc-close" class="icon-btn" aria-label="閉じる">✕</button>
+      </div>
+      <ol class="toc-list" id="toc-list"></ol>
+      <a class="toc-back" href="https://hinoyasai1984-afk.github.io/bookshelf/">← 本棚に戻る</a>
+    </div>
+  </div>
+
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

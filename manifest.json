@@ -1,0 +1,15 @@
+{
+  "name": "金利・為替・株・債券のつながり",
+  "short_name": "市場のつながり",
+  "description": "金利・債券・為替・株式の4つの市場の連動と、その相関を生むドライバーを学ぶ個人用ブックアプリ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F2EE",
+  "theme_color": "#233B6E",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
