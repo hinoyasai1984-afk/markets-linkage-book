@@ -148,20 +148,5 @@
     if (e.key === "ArrowLeft") goTo(current - 1);
   });
 
-  // swipe navigation
-  let touchStartX = 0, touchStartY = 0, touching = false;
-  reader.addEventListener("touchstart", (e) => {
-    const t = e.changedTouches[0];
-    touchStartX = t.clientX; touchStartY = t.clientY; touching = true;
-  }, { passive: true });
-  reader.addEventListener("touchend", (e) => {
-    if (!touching) return;
-    touching = false;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touchStartX;
-    const dy = t.clientY - touchStartY;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
-      if (dx < 0) goTo(current + 1); else goTo(current - 1);
-    }
-  }, { passive: true });
+  // スワイプでのページめくりは無効(縦スクロール中の誤操作を防ぐため)。章の移動はボタン・目次・左右キーのみ
 })();
